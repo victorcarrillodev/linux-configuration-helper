@@ -92,8 +92,8 @@ register_item atajos-terminal "Alias: lg (lazygit), nv (nvim) y yz (yazi)" v_ata
 
 # --- pi (desde AUR con yay) ---
 v_pi() { cmd_works pi --version; }
-i_pi() { yay -S --needed --noconfirm pi; }
+i_pi() { yay "${YAY_OPTS[@]}" pi; }
 register_item pi "pi (desde AUR con yay)" v_pi i_pi yay
-describe_pi() { ITEM_DESC[pi]="Herramienta pi instalada desde AUR mediante yay."; }
+describe pi "Herramienta pi instalada desde AUR mediante yay."
 describe_terminal_tools
 describe_nvim_config
