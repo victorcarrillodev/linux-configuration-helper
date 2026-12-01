@@ -391,7 +391,24 @@ resaltado con treesitter, autocompletado, LSP, ESLint y Prettier para TypeScript
 | `Espacio` (y esperar) | Menú con todos los atajos |
 | `:LazyExtras` | Activar más lenguajes y herramientas |
 
-## 15. Referencia rápida
+## 15. Alias de terminal (lg · nv · yz)
+
+El ítem `atajos-terminal` añade un bloque con marcadores a `~/.zshrc` y `~/.bashrc` con un alias
+por herramienta:
+
+| Alias | Abre |
+|---|---|
+| `lg` | lazygit |
+| `nv` | nvim |
+| `yz` | yazi |
+
+- Funciona en zsh y en bash (por eso está en los dos archivos).
+- Se aplican al abrir una terminal nueva; en la sesión actual usa `source ~/.zshrc`
+  (o `source ~/.bashrc` si usas bash).
+- La instalación de los comandos la hacen los ítems `neovim`, `lazygit` y `yazi`; si aún no
+  terminaron, el alias responderá «command not found».
+
+## 16. Referencia rápida
 
 ```bash
 ./init.sh --ayuda                                  # todas las opciones

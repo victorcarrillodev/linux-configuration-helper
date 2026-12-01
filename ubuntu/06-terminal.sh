@@ -138,6 +138,8 @@ i_yazi() {
     sudo install -m 755 "${dir}/yazi-${arch}-unknown-linux-musl/ya"   /usr/local/bin/ya
 }
 register_item yazi "Yazi (gestor de archivos en terminal)" v_yazi i_yazi utilidades-base
+# Alias de terminal para abrir las herramientas de terminal (lg · nv · yz)
+register_item atajos-terminal "Alias: lg (lazygit), nv (nvim) y yz (yazi)" v_atajos_terminal i_atajos_terminal neovim lazygit yazi
 register_item nvim-config "Neovim como editor de código (LazyVim)" v_nvim_config i_nvim_config neovim nvm-node fuente-cascadia
 describe_terminal_tools
 describe_nvim_config

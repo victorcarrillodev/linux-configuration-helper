@@ -87,5 +87,13 @@ register_pkg neovim  "Neovim (editor en terminal)"           repo "nvim!"    neo
 register_pkg lazygit "lazygit (Git visual en terminal)"      repo "lazygit!" lazygit
 register_pkg yazi    "Yazi (gestor de archivos en terminal)" repo "yazi!"    yazi fd ripgrep fzf zoxide jq poppler
 register_item nvim-config "Neovim como editor de código (LazyVim)" v_nvim_config i_nvim_config neovim nodejs
+# Alias de terminal para abrir las herramientas de terminal (lg · nv · yz)
+register_item atajos-terminal "Alias: lg (lazygit), nv (nvim) y yz (yazi)" v_atajos_terminal i_atajos_terminal neovim lazygit yazi
+
+# --- pi (desde AUR con yay) ---
+v_pi() { cmd_works pi --version; }
+i_pi() { yay -S --needed --noconfirm pi; }
+register_item pi "pi (desde AUR con yay)" v_pi i_pi yay
+describe_pi() { ITEM_DESC[pi]="Herramienta pi instalada desde AUR mediante yay."; }
 describe_terminal_tools
 describe_nvim_config

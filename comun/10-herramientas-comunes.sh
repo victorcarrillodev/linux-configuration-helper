@@ -32,6 +32,35 @@ describe_terminal_tools() {
     describe neovim  "Editor de texto modal en la terminal, sucesor moderno de Vim: rápido, extensible con plugins en Lua y con LSP integrado (autocompletado, diagnósticos, ir a definición). Comando: nvim"
     describe lazygit "Interfaz visual para Git dentro de la terminal: añadir cambios por archivo o por línea, commits, ramas, stash, rebase y resolver conflictos con atajos de teclado. Comando: lazygit"
     describe yazi    "Gestor de archivos para la terminal, muy rápido (Rust y E/S asíncrona): navega carpetas con el teclado y previsualiza imágenes, PDF, vídeos y código. Comando: yazi"
+    describe atajos-terminal "Alias de terminal: escribe lg para abrir lazygit, nv para nvim y yz para yazi. Funciona en zsh y en bash; se aplica al abrir una terminal nueva (o con source en el rc)."
+}
+
+# --- Alias de terminal: lg = lazygit, nv = nvim, yz = yazi ---
+# Bloque idempotente con marcadores en ~/.zshrc y ~/.bashrc (alias de toda la vida,
+# sin combinaciones de teclas).
+ATAJOS_RC_INI="# >>> linux-conf atajos terminal >>>"
+ATAJOS_RC_FIN="# <<< linux-conf atajos terminal <<<"
+_atajos_rc_block() { cat <<'ATAJOS_EOF'
+# >>> linux-conf atajos terminal >>>
+# Alias: lg = lazygit · nv = nvim · yz = yazi
+alias lg='lazygit'
+alias nv='nvim'
+alias yz='yazi'
+# <<< linux-conf atajos terminal <<<
+ATAJOS_EOF
+}
+v_atajos_terminal() {
+    local rc
+    for rc in "$HOME/.zshrc" "$HOME/.bashrc"; do
+        [ -f "$rc" ] || continue
+        rc_block_ok "$rc" "$ATAJOS_RC_INI" "$ATAJOS_RC_FIN" "$(_atajos_rc_block)" || return 1
+    done
+}
+i_atajos_terminal() {
+    local rc
+    for rc in "$HOME/.zshrc" "$HOME/.bashrc"; do
+        ensure_rc_block "$rc" "$ATAJOS_RC_INI" "$ATAJOS_RC_FIN" "$(_atajos_rc_block)"
+    done
 }
 
 # --- Neovim como editor de código: LazyVim (nvim/ del repositorio) ---

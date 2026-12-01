@@ -79,6 +79,7 @@ mismo comportamiento en ambas distros.
 | Neovim como editor de código (LazyVim) | `nvim-config` | copia `nvim/` (starter de LazyVim + extras neo-tree, TypeScript, Tailwind, JSON, ESLint, Prettier y `lua/plugins/aspecto.lua`) a `~/.config/nvim`; si había otra configuración mueve `~/.config/nvim` y los datos/estado/caché de Neovim a `*.bak-<fecha>`; `npm -g tree-sitter-cli`; descarga el diccionario de español `es.utf-8.spl/.sug` a `~/.local/share/nvim/site/spell` (corrector `es,en`); falla si no hay `npm` (Mason lo necesita para los LSP de JS/TS); descarga los plugins con `nvim --headless "+Lazy! sync"` (módulo 06) | igual + pacman `tree-sitter-cli ttf-jetbrains-mono-nerd` (módulo 03) | archivos idénticos a `nvim/` y LazyVim, snacks.nvim y neo-tree.nvim descargados, diccionario de español y `npm` disponible | `neovim` + `nvm-node` + `fuente-cascadia` (Ubuntu) / `neovim` + `nodejs` (Manjaro) |
 | lazygit | `lazygit` | binario de la última release de GitHub → `/usr/local/bin` (módulo 06) | pacman `lazygit` (módulo 03) | `lazygit --version` | utilidades base (solo Ubuntu) |
 | Yazi | `yazi` | binarios estáticos (musl) `yazi` y `ya` de GitHub → `/usr/local/bin` + `fd-find ripgrep fzf zoxide jq poppler-utils` (módulo 06) | pacman `yazi fd ripgrep fzf zoxide jq poppler` (módulo 03) | `yazi --version` | utilidades base (solo Ubuntu) |
+| Alias de terminal | `atajos-terminal` | bloque con marcadores en `~/.zshrc` y `~/.bashrc`: alias `lg` = lazygit, `nv` = nvim, `yz` = yazi (módulo 06) | igual (módulo 03) | bloque exacto presente en ambos rcs | `neovim` · `lazygit` · `yazi` |
 | Claude Desktop (app de escritorio) | `claude-desktop` | **oficial** (beta, Ubuntu 22.04+, amd64/arm64): repositorio apt de Anthropic; la clave se acepta solo si su huella es `31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE` | AUR `claude-desktop` (reempaquetado del `.deb` oficial: Anthropic no publica para Arch) | paquete `claude-desktop` y comando `claude-desktop` (Ubuntu) / comando | utilidades base / `yay` |
 | Claude Code CLI (terminal) | `claude-code` | `npm -g @anthropic-ai/claude-code` | AUR `claude-code` | comando `claude` | `nvm-node` / `yay` |
 | Status line de Claude Code | `claude-statusline` | copia `claude/statusline.py` a `~/.claude/statusline.py` y añade el bloque `statusLine` a `~/.claude/settings.json` con `claude/instalar-statusline.py` (conserva el resto de ajustes, hace copia `settings.json.bak-<fecha>` y no escribe nada si el JSON está roto); instala `python3` si falta (módulo 03) | igual, con `python` (módulo 06) | script idéntico al del repo, `statusLine.command` apuntándole y prueba con datos de ejemplo | — |
@@ -157,7 +158,7 @@ se indica lo que el propio instalador deshace (si algo) y lo que queda a tu carg
 | Espanso | servicio de usuario `~/.config/systemd/user/espanso.service`; en Wayland, capacidad `cap_dac_override` en el binario | igual | `espanso service unregister` y desinstalar el paquete. |
 | Servicios habilitados | `docker`, `postgresql`, `tailscaled` | `docker`, `tailscaled` | `sudo systemctl disable --now <unidad>`. |
 | Shell por defecto | `chsh -s $(command -v zsh)` + `/etc/shells` | — | `chsh -s /bin/bash`. |
-| `~/.zshrc` | Tema, plugins, `POWERLEVEL9K_INSTANT_PROMPT=off`, bloques NVM/pnpm/bun, banner y PATH (idempotente, con marcadores) | — | Quitar los bloques marcados. |
+| `~/.zshrc` | Tema, plugins, `POWERLEVEL9K_INSTANT_PROMPT=off`, bloques NVM/pnpm/bun, banner, PATH y bloque de alias de terminal (idempotente, con marcadores) | Bloque de alias de terminal en `~/.zshrc` y `~/.bashrc` (idempotente, con marcadores) | Quitar los bloques marcados. |
 | `~/.profile`, `~/.bashrc` | Bloques `# >>> linux-conf PATH … >>>` | Líneas de PATH de npm/pnpm/bun y prefijo `npm config set prefix ~/.npm-global` | Quitar los bloques; en Manjaro, `npm config delete prefix`. |
 | Firefox | Borra `~/.mozilla` y `~/snap/firefox` (perfiles incluidos) | `pacman -Rns firefox` | Reinstalar Firefox. |
 | Wallpapers | Clona `victorcarrillodev/wallpapers` en `~/wallpapers` (~260 MB) | — | No se borra nunca si la carpeta tiene contenido. |
@@ -223,6 +224,7 @@ docker ───────────> docker-sin-sudo
                    · libreoffice · codecs · vscode · antigravity · cursor
 nvm-node ─────────> pnpm · gemini-cli · claude-code · codex · opencode · playwright-cli · nvim-config
 neovim ───────────> nvim-config
+neovim · lazygit · yazi ──> atajos-terminal
 fuente-cascadia ──> nvim-config
 claude-code ──────> claude-ahorro · claude-salida · serena · graphify
 uv ───────────────> serena · graphify
@@ -239,6 +241,7 @@ yay ─────────> brave · chrome · flutter · whatsdesk · espa
                · opencode · antigravity · cursor · vscode
 nodejs ──────> entorno-js · nvim-config
 neovim ──────> nvim-config
+neovim · lazygit · yazi ──> atajos-terminal
 docker ──────> docker-sin-sudo
 entorno-js ──> playwright-cli
 claude-code ─> claude-ahorro · claude-salida · serena · graphify

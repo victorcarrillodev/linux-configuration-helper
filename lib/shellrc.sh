@@ -21,6 +21,25 @@ add_to_shell_rc() {
     done
 }
 
+# rc_block_ok <rc> <inicio> <fin> <bloque> — el bloque exacto está entre los marcadores
+rc_block_ok() {
+    local rc="$1" ini="$2" fin="$3" block="$4" have
+    [ -f "$rc" ] || return 1
+    have="$(awk -v s="$ini" -v e="$fin" '$0==s{f=1} f{print} $0==e{f=0}' "$rc")"
+    [ "$have" = "$block" ]
+}
+
+# ensure_rc_block <rc> <inicio> <fin> <bloque> — deja el bloque exacto entre los marcadores
+# (quita uno antiguo o erróneo y añade el actual; idempotente)
+ensure_rc_block() {
+    local rc="$1" ini="$2" fin="$3" block="$4" tmp
+    tmp="$(mktemp)"
+    awk -v s="$ini" -v e="$fin" '$0==s{skip=1} !skip{print} $0==e{skip=0}' "$rc" > "$tmp"
+    cat "$tmp" > "$rc"
+    rm -f "$tmp"
+    { echo; printf '%s\n' "$block"; } >> "$rc"
+}
+
 # Bloque canónico de PATH para un directorio (usa $PATH real, no una copia)
 _path_block() {
     local dir="$1" shown="$1"
